@@ -1,4 +1,4 @@
-<img src="../01_Source_Code/Frontend/packages/design/civicresolve.svg" width="76" alt="CivicResolve chat and checkmark logo">
+<img src="01_Source_Code/Frontend/packages/design/civicresolve.svg" width="76" alt="CivicResolve chat and checkmark logo">
 
 # CivicResolve · Nanded
 
@@ -12,9 +12,9 @@
 
 **This is a demonstration using synthetic cases.** It has no connection to a municipal dispatch service. Notifications and work orders are simulated. Use fictional details, photos and audio.
 
-**[Open the traceability archive](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/archive.html)** · [Live monitoring](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/) · [Watch the 2m 26s demo](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/demo.mp4) · [Verify the run](Additional/monitoring.md)
+**[Open the traceability archive](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/archive.html)** · [Live monitoring](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/) · [Watch the 2m 26s demo](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/demo.mp4) · [Verify the run](02_Documentation/Additional/monitoring.md)
 
-[Run the demo](#run-the-demo) · [Setup guide](../06_Setup_Instructions/Installation_Guide.md) · [Architecture](Additional/architecture.md) · [Walkthrough](#walkthrough) · [Privacy](#privacy-and-case-controls) · [Benchmarks](#benchmarks) · [Engineering](#engineering-guide) · [Testing](#testing-and-packaging)
+[Run the demo](#run-the-demo) · [Setup guide](06_Setup_Instructions/Installation_Guide.md) · [Architecture](02_Documentation/Additional/architecture.md) · [Walkthrough](#walkthrough) · [Privacy](#privacy-and-case-controls) · [Benchmarks](#benchmarks) · [Engineering](#engineering-guide) · [Testing](#testing-and-packaging)
 
 ## Where to run commands
 
@@ -28,33 +28,33 @@ All paths below are inside `01_Source_Code/`.
 
 ## System architecture
 
-[![CivicResolve — Nanded System Architecture showing Clients, API & Safety Boundary, AI Layer, Policy & Fieldwork Engine, Data & Async Workers, and Alerts & Observability](Architecture_Diagram.png)](Architecture_Diagram.png)
+[![CivicResolve — Nanded System Architecture showing Clients, API & Safety Boundary, AI Layer, Policy & Fieldwork Engine, Data & Async Workers, and Alerts & Observability](02_Documentation/Architecture_Diagram.png)](02_Documentation/Architecture_Diagram.png)
 
-See the [installation & setup guide](../06_Setup_Instructions/Installation_Guide.md) and [architecture notes](Additional/architecture.md) for prerequisites, environment flags, Policy Lab (`:4180`), and troubleshooting.
+See the [installation & setup guide](06_Setup_Instructions/Installation_Guide.md) and [architecture notes](02_Documentation/Additional/architecture.md) for prerequisites, environment flags, Policy Lab (`:4180`), and troubleshooting.
 
 ## Demo screenshots
 
-[![Citizen home with four actions and a composer for text, photos and voice](../03_Demo/Screenshots/citizen-chat.png)](../03_Demo/Screenshots/citizen-chat.png)
+[![Citizen home with four actions and a composer for text, photos and voice](03_Demo/Screenshots/citizen-chat.png)](03_Demo/Screenshots/citizen-chat.png)
 
 Start with **Report a problem** or ask about local news in English, Marathi or Hindi. Staff can then review the queue, check deadlines and inspect the rules that apply to a case. Select any screenshot to open it at full size.
 
 | Admin operations | Grievance insights |
 | --- | --- |
-| [![Admin operations with department filters, staff coverage and the case queue](../03_Demo/Screenshots/admin-dashboard.png)](../03_Demo/Screenshots/admin-dashboard.png) | [![SLA health, map coverage and a breakdown of reports by issue](../03_Demo/Screenshots/grievance-insights.png)](../03_Demo/Screenshots/grievance-insights.png) |
+| [![Admin operations with department filters, staff coverage and the case queue](03_Demo/Screenshots/admin-dashboard.png)](03_Demo/Screenshots/admin-dashboard.png) | [![SLA health, map coverage and a breakdown of reports by issue](03_Demo/Screenshots/grievance-insights.png)](03_Demo/Screenshots/grievance-insights.png) |
 | **Policy and fieldwork** | **Langfuse trace** |
-| [![Policy and fieldwork panel with V4 selected, policy snapshots and simulated clock controls](../03_Demo/Screenshots/policy-fieldwork.png)](../03_Demo/Screenshots/policy-fieldwork.png) | [![Langfuse trace tree and MOCK_ONLY policy decision for a synthetic receipt](../03_Demo/Screenshots/langfuse-trace.png)](../03_Demo/Screenshots/langfuse-trace.png) |
+| [![Policy and fieldwork panel with V4 selected, policy snapshots and simulated clock controls](03_Demo/Screenshots/policy-fieldwork.png)](03_Demo/Screenshots/policy-fieldwork.png) | [![Langfuse trace tree and MOCK_ONLY policy decision for a synthetic receipt](03_Demo/Screenshots/langfuse-trace.png)](03_Demo/Screenshots/langfuse-trace.png) |
 
-[Follow the five screens](Additional/demo.md#screenshot-walkthrough) · [Try the policy lab](Additional/hackfusion.md)
+[Follow the five screens](02_Documentation/Additional/demo.md#screenshot-walkthrough) · [Try the policy lab](02_Documentation/Additional/hackfusion.md)
 
 ### Verify a case in Langfuse
 
-Open the [four archived cases](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/archive.html) and select **View trace** on the routine receipt. Expand `civicresolve-triage` to inspect the checks behind `MOCK_ONLY`. Then compare the protected report, which skips retrieval, and the two water reports, which show how staff handle a possible duplicate. The [verification guide](Additional/monitoring.md#archived-case-traces) links each trace to its recorded outcome.
+Open the [four archived cases](https://civicresolve-hackfusion.paddedbarracuda128.chatgpt.site/archive.html) and select **View trace** on the routine receipt. Expand `civicresolve-triage` to inspect the checks behind `MOCK_ONLY`. Then compare the protected report, which skips retrieval, and the two water reports, which show how staff handle a possible duplicate. The [verification guide](02_Documentation/Additional/monitoring.md#archived-case-traces) links each trace to its recorded outcome.
 
 ## Website and browser app
 
 After setup, start the API using the demo instructions below. In another terminal run `npm run site`. Open [the local website](http://127.0.0.1:4173/) or [the browser app](http://127.0.0.1:4173/app/). English, Marathi and Hindi are available from the header. The web client uses the same API as Electron. Its unsynchronized state lives in memory, so keep the tab open until syncing finishes.
 
-The site serves available local Android and Linux packages and builds a SHA-256 manifest at startup. The contact form writes to a private inbox. Run `npm run site:inbox` on the server to read it. See the [website guide](Additional/website.md) for build, support and deployment details.
+The site serves available local Android and Linux packages and builds a SHA-256 manifest at startup. The contact form writes to a private inbox. Run `npm run site:inbox` on the server to read it. See the [website guide](02_Documentation/Additional/website.md) for build, support and deployment details.
 
 ### Notifications and public tracking
 
@@ -62,11 +62,11 @@ While viewing another chat, use the bell to jump to the newest unread reply, esc
 
 Open a public case and choose **Share tracking link**. Desktop copies the link and mobile opens the system share sheet. The QR code opens the same public timeline without signing in. Restricted and hidden cases have no share action.
 
-The browser uses its current origin. Electron and mobile default to `http://127.0.0.1:4173/app/`, which only works on the device running the site. For another device, set `VITE_PUBLIC_SITE_URL` and `EXPO_PUBLIC_SITE_URL` to a reachable, trusted site origin before building. See [website configuration](Additional/website.md).
+The browser uses its current origin. Electron and mobile default to `http://127.0.0.1:4173/app/`, which only works on the device running the site. For another device, set `VITE_PUBLIC_SITE_URL` and `EXPO_PUBLIC_SITE_URL` to a reachable, trusted site origin before building. See [website configuration](02_Documentation/Additional/website.md).
 
 ### Telegram chat and alerts
 
-With the [Telegram service](Additional/telegram.md) running, open [@civic_resolve_nanded_bot](https://t.me/civic_resolve_nanded_bot). Use `/demo` for an isolated trial or **Connect Telegram** in the citizen sidebar or mobile preferences to link your account. Send only fictional text. Review the draft, use `/confirm` to submit and `/stop` to disconnect. The optional Telegram service sends real bot messages. Department actions remain simulated.
+With the [Telegram service](02_Documentation/Additional/telegram.md) running, open [@civic_resolve_nanded_bot](https://t.me/civic_resolve_nanded_bot). Use `/demo` for an isolated trial or **Connect Telegram** in the citizen sidebar or mobile preferences to link your account. Send only fictional text. Review the draft, use `/confirm` to submit and `/stop` to disconnect. The optional Telegram service sends real bot messages. Department actions remain simulated.
 
 ## Run the demo
 
@@ -85,7 +85,7 @@ npm run desktop
 3. Select **Nanded** for water maintenance, **Bhokar** for a delayed repair or **Loha** for a completed streetlight job. Seeded estimates run from the time of first import.
 4. For a conversation with an officer, submit a water complaint in Nanded using category `C004`. Sign out and sign back in as `water` to reply. The development accounts share the generated password.
 
-The API binds to `127.0.0.1:8741`. Check [readiness](http://127.0.0.1:8741/health/ready) and the [development API explorer](http://127.0.0.1:8741/docs). Swagger, ReDoc and the live schema are disabled outside development. A [static OpenAPI snapshot](Additional/openapi.json) includes both staff sign-in steps.
+The API binds to `127.0.0.1:8741`. Check [readiness](http://127.0.0.1:8741/health/ready) and the [development API explorer](http://127.0.0.1:8741/docs). Swagger, ReDoc and the live schema are disabled outside development. A [static OpenAPI snapshot](02_Documentation/Additional/openapi.json) includes both staff sign-in steps.
 
 ~~~sh
 docker compose --project-directory . -f ../Other_Files/compose.yaml -f ../Other_Files/compose.demo.yaml ps
@@ -134,7 +134,7 @@ To exercise the transfer with disposable demo data, run `npm run build -w deskto
 
 ## Walkthrough
 
-![Sign-in screen with the circular assistant and English, Hindi and Marathi language controls](../03_Demo/Screenshots/welcome.jpg)
+![Sign-in screen with the circular assistant and English, Hindi and Marathi language controls](03_Demo/Screenshots/welcome.jpg)
 
 ### Chat in English, Marathi or Hindi
 
@@ -158,7 +158,7 @@ OCR reads text, so an unlabelled photo of a pothole still needs a description. T
 
 Try submitting a Nanded water report. With another citizen account, describe the same issue. **Join this complaint** subscribes the second account to public progress. The officer sees one incident and an updated priority. Joining keeps the original owner's evidence, contact details, messages and closure rights private. A separate problem can still be filed independently.
 
-![Matching draft with a choice to join the existing Nanded incident](../03_Demo/Screenshots/join.jpg)
+![Matching draft with a choice to join the existing Nanded incident](03_Demo/Screenshots/join.jpg)
 
 The server considers up to 30 recent open candidates in the same policy pack, taluka and service within 48 hours. It compares masked descriptions, using a lexical threshold of 0.72 and optional local E5 with pgvector cosine similarity of at least 0.92. The candidate score is explicitly geo + semantic + temporal: 0.65 description similarity, 0.20 for the same taluka and service, and 0.15 recency weight inside the 48-hour window, with a 0.80 gate. The server rechecks eligibility on join. Each additional account contributes 0.05 to queue priority up to a 0.30 boost, capped at 1. The displayed crowd count includes the reporter and appears from three participants. Map incident totals count open cases separately. Accounts are not verified unique residents.
 
@@ -166,7 +166,7 @@ The server considers up to 30 recent open candidates in the same policy pack, ta
 
 Use **Track a public case** on the sign-in screen or in history. Enter a full case reference. The timeline shows each public milestone with the time, department and role. Expand **Audit reference** for the individual record IDs. Restricted cases have no public timeline. In-app events update the owner and followers. No SMS, email or WhatsApp is sent.
 
-![Officer milestones, work order and service targets in the case tracker](../03_Demo/Screenshots/timeline.jpg)
+![Officer milestones, work order and service targets in the case tracker](03_Demo/Screenshots/timeline.jpg)
 
 ### Check completed work and recognize local contributors
 
@@ -184,7 +184,7 @@ Run `uv run pytest -q tests/test_community.py` for API checks. Run `npm run buil
 
 Search by reference, area, service or description. The **All** view puts open work first, then cases awaiting confirmation and closed cases. Each group preserves priority order. The counts change as you search. Expand **Publish advisory · Update ETA** when you need to update the regional feed.
 
-![Officer queue with searchable cases, status counts and service deadlines](../03_Demo/Screenshots/queue.jpg)
+![Officer queue with searchable cases, status counts and service deadlines](03_Demo/Screenshots/queue.jpg)
 
 - Start review and optionally share an estimated completion time once per episode. The service deadline remains distinct from the officer's ETA.
 - Submit a new JPEG or PNG after photo. The API re-encodes and encrypts it for this case and episode. The original reporter can compare it with the first original photo if available. Public tracking never includes images. Exact repeats of the original or earlier completion photos are rejected. A different photo alone cannot establish that work happened.
@@ -212,13 +212,13 @@ Use the full Compose stack for scheduled checks. Rebuild with `make demo` or, fo
 
 Switch on **Breach radar** in Area Map. Select a taluka to see the service with the highest risk there, or clear the selection to compare the district. The coloured boundaries represent deadline pressure. Pins still describe regional news.
 
-![Nanded SLA radar with satellite boundaries and advisory pins](../03_Demo/Screenshots/radar.jpg)
+![Nanded SLA radar with satellite boundaries and advisory pins](03_Demo/Screenshots/radar.jpg)
 
 The radar uses open non-protected cases. Public results require three cases per area and service. Scoped officers and supervisors can see their own department with fewer reports. Grey means insufficient data. Green, yellow, orange and red indicate low risk, watch, near deadline and overdue. A four-hour window identifies approaching targets. The score weights overdue share up to 65 points, approaching share up to 45, positive growth up to 20 and volume up to 15. Growth compares still-open arrivals in adjacent 24-hour windows. Volume saturates at 20 cases. Results rank by risk level, score and earliest deadline. This heuristic has no measured predictive accuracy.
 
 In desktop **Area updates**, use **Draft advisory for review** to populate the current service, trend and severity. Review the wording and timing before publishing. Staff verification stays separate. Radar never publishes a notice or verifies a repair automatically.
 
-Existing databases need `uv run alembic upgrade head` before the API and worker start. Migration `c71f9a4bd803` adds incident participation and episode photos. The [API schema](Additional/openapi.json) and [integration tests](../01_Source_Code/Backend/tests/test_participation.py) describe the new endpoints.
+Existing databases need `uv run alembic upgrade head` before the API and worker start. Migration `c71f9a4bd803` adds incident participation and episode photos. The [API schema](02_Documentation/Additional/openapi.json) and [integration tests](01_Source_Code/Backend/tests/test_participation.py) describe the new endpoints.
 
 ### Start in Marathi, Hindi or English
 
@@ -228,30 +228,30 @@ The circular assistant stays in place. A small snowfall appears only above the m
 
 ### How a chat gets its answers
 
-The [home actions](../01_Source_Code/Frontend/packages/design/actions.ts) use the signed-in account's open, non-protected cases, active service catalogue and published regional feed. With a new account you can explore a featured notice, browse the district or look up service timelines. An open case can replace a shortcut. Overdue areas take priority and resolved notices leave the active list. A new advisory triggers a refresh through the event stream.
+The [home actions](01_Source_Code/Frontend/packages/design/actions.ts) use the signed-in account's open, non-protected cases, active service catalogue and published regional feed. With a new account you can explore a featured notice, browse the district or look up service timelines. An open case can replace a shortcut. Overdue areas take priority and resolved notices leave the active list. A new advisory triggers a refresh through the event stream.
 
 - **Regional question** — The assistant checks the requested area against the current pack, queries public notices and eligible aggregates, and returns the same records as the map. Selecting a different area changes the query. A region without news has no invented update.
 - **Complaint** — The assistant matches the current catalogue, configurable language patterns and optional local classifier. Unambiguous imported labels work even for new service codes. It asks for missing fields, presents a draft and waits for confirmation.
 - **After confirmation** — LangGraph runs retrieval, duplicate detection, jurisdiction, impact and deadline checks. A separate policy gate verifies scope, risk and version before routing work to a human or allowing a simulated action. A language model cannot override this gate.
-- **Data boundaries** — The [public demo policy](../01_Source_Code/Database/fixtures/nanded-services.json) and [sample advisories](../01_Source_Code/Database/fixtures/advisories.json) populate the demonstration. Production-style reads use the active database. [Language patterns](../01_Source_Code/Backend/services/api/app/category_patterns.json), translations and safety rules are explicit. A clean clone does not contain the private training corpus or trained weights.
+- **Data boundaries** — The [public demo policy](01_Source_Code/Database/fixtures/nanded-services.json) and [sample advisories](01_Source_Code/Database/fixtures/advisories.json) populate the demonstration. Production-style reads use the active database. [Language patterns](01_Source_Code/Backend/services/api/app/category_patterns.json), translations and safety rules are explicit. A clean clone does not contain the private training corpus or trained weights.
 
-![Chat with subtle snow along the message bar, live action cards and evidence and microphone controls](../03_Demo/Screenshots/chat.jpg)
+![Chat with subtle snow along the message bar, live action cards and evidence and microphone controls](03_Demo/Screenshots/chat.jpg)
 
 ### Explore the district
 
-![Satellite view of Nanded district with 16 labelled town pins and a verified water supply advisory](../03_Demo/Screenshots/satellite.jpg)
+![Satellite view of Nanded district with 16 labelled town pins and a verified water supply advisory](03_Demo/Screenshots/satellite.jpg)
 
 The **Satellite** layer uses a bundled NASA Terra MODIS image from 20 January 2025. **District** shows simplified taluka outlines. Both layers work without map keys or network tile requests. Choose a town, zoom up to 3×, or reset to the full district. Desktop supports keyboard selection with Enter or Space. Mobile also offers a scrollable list of towns.
 
-Pins mark **town centres**, never the locations of private reports. A number shows active public advisories. Desktop green dots mark verified updates. Satellite imagery is historical and regional in resolution. The date of the image has no bearing on the freshness of a news item. See [map credits, projection and boundary caveats](Additional/map.md).
+Pins mark **town centres**, never the locations of private reports. A number shows active public advisories. Desktop green dots mark verified updates. Satellite imagery is historical and regional in resolution. The date of the image has no bearing on the freshness of a news item. See [map credits, projection and boundary caveats](02_Documentation/Additional/map.md).
 
-![District layer zoomed to a delayed road repair in Bhokar](../03_Demo/Screenshots/district.jpg)
+![District layer zoomed to a delayed road repair in Bhokar](03_Demo/Screenshots/district.jpg)
 
 Officers publish scoped updates and supervisors can cover their department across talukas. Citizens see **On track**, **Delayed** or **Verified Done**, a timestamp and an estimate when provided. Select the verified badge to inspect the role, department, audit reference, verification time and version. Vote **Still active** or **Confirm fixed**. Feedback alone cannot close a case.
 
 | Ask a local question | Browse in Marathi |
 |---|---|
-| ![Bhokar news card in chat with map and reporting actions](../03_Demo/Screenshots/region.jpg) | <img src="../03_Demo/Screenshots/marathi.jpg" width="310" alt="Narrow dark-mode Marathi map with Bhokar selected"> |
+| ![Bhokar news card in chat with map and reporting actions](03_Demo/Screenshots/region.jpg) | <img src="03_Demo/Screenshots/marathi.jpg" width="310" alt="Narrow dark-mode Marathi map with Bhokar selected"> |
 | “What is going on in Bhokar?” reads the same regional data as the map. | “भोकरमध्ये काय चालले आहे?” and “भोकर में क्या चल रहा है?” open the corresponding regional summary. |
 
 Fresh advisories, verification, feedback and syncing need the API. Offline access depends on the last successful sync. The map artwork remains available even without a cached response. The client caches the region summary and the most recently loaded detail.
@@ -295,7 +295,7 @@ Photo advice is optional and off by default (`VISION_PROVIDER=off`). Choose **At
 - Revocation deletes the encrypted row immediately. Repeating a revoke leaves no duplicate notice. Re-sharing after a revoke requires a fresh officer request. The revoke endpoint remains available when message, callback or general IP quotas are full.
 - The active problems panel suppresses groups with fewer than **three eligible reports**. The zone total sums only visible groups. Sensitive, hidden and restricted cases are excluded.
 
-![Synthetic citizen thread with live cooldown, escalation gate and revoke button. No contact details are shown.](../03_Demo/Screenshots/thread.jpg)
+![Synthetic citizen thread with live cooldown, escalation gate and revoke button. No contact details are shown.](03_Demo/Screenshots/thread.jpg)
 
 ### Default quotas
 
@@ -309,7 +309,7 @@ Photo advice is optional and off by default (`VISION_PROVIDER=off`). Choose **At
 | Escalation frequency | Once per case per 48 hours and twice per account per seven days |
 | Protected escalation | Scoped reviewer only |
 
-The database enforces thread quotas across workers. Blocked requests return HTTP `429` with `Retry-After`. Repeated violations of a given limit share an audit window. The UI shows remaining replies and a live cooldown. Officers can reply without consuming citizen quotas. See [security controls](Additional/security.md) and [implementation](../01_Source_Code/Backend/services/api/app/thread.py).
+The database enforces thread quotas across workers. Blocked requests return HTTP `429` with `Retry-After`. Repeated violations of a given limit share an audit window. The UI shows remaining replies and a live cooldown. Officers can reply without consuming citizen quotas. See [security controls](02_Documentation/Additional/security.md) and [implementation](01_Source_Code/Backend/services/api/app/thread.py).
 
 ### Evidence, voice and optional providers
 
@@ -331,11 +331,11 @@ The following reruns used the private synthetic challenge pack. It has 800 histo
 |---|---:|---|
 | Time-aware holdout, 282 training rows and 80 test rows | **0.8217** | Accuracy 0.8250 |
 | Leave one template out, 51 folds | **0.8453** | Top-3 accuracy 0.9608 |
-| [Multilingual diagnostic v2](../01_Source_Code/Backend/ml/eval_protocol_c_v2.json), 66 prompts | **0.9166** | Coverage 69.7% at threshold 0.84 |
+| [Multilingual diagnostic v2](01_Source_Code/Backend/ml/eval_protocol_c_v2.json), 66 prompts | **0.9166** | Coverage 69.7% at threshold 0.84 |
 
 The v2 language scores were **0.8400 Marathi**, **0.9467 Hindi**, **1.0000 English** and **1.0000 mixed**. English and mixed each have just eight prompts. At the 0.84 threshold, precision was 1.0000 on the accepted subset of v2. Lower-confidence cases still need review. The original multilingual v1 score was 0.874. The two sets contain different questions.
 
-A previous contextual pgvector evaluation recorded recall@3 of 0.922 on the English template test and 0.985 on the original multilingual test. The [benchmark report](Additional/benchmarks.md) separates those historical retrieval and provider results from the latest local classifier reruns. See the [model card](Additional/models.md) for calibration and exclusions.
+A previous contextual pgvector evaluation recorded recall@3 of 0.922 on the English template test and 0.985 on the original multilingual test. The [benchmark report](02_Documentation/Additional/benchmarks.md) separates those historical retrieval and provider results from the latest local classifier reruns. See the [model card](02_Documentation/Additional/models.md) for calibration and exclusions.
 
 ### Local workflow timing
 
@@ -376,15 +376,15 @@ flowchart LR
 
 | Location | Responsibility |
 |---|---|
-| [Desktop](../01_Source_Code/Frontend/apps/desktop) | React, Electron sandbox, restricted preload bridge, map, chat and officer console |
-| [Mobile](../01_Source_Code/Frontend/apps/mobile) | Expo, native SVG map, encrypted local state, drafts, recording and photo capture |
-| [Shared packages](../01_Source_Code/Frontend/packages) | Typed API client, retry and sync logic, languages, geography and winter illustration |
-| [API](../01_Source_Code/Backend/services/api/app) | Authentication, policy, intake, regional updates, evidence, callbacks, audit and event replay |
-| [Workers](../01_Source_Code/Backend/services/worker) | Outbox dispatch, service deadlines, expiry scans and indexing |
-| [ML](../01_Source_Code/Backend/ml) | Classifier training, evaluation and service-level diagnostics |
-| [Infrastructure](../01_Source_Code/Other_Files/infra) | Dashboard and metrics configuration |
+| [Desktop](01_Source_Code/Frontend/apps/desktop) | React, Electron sandbox, restricted preload bridge, map, chat and officer console |
+| [Mobile](01_Source_Code/Frontend/apps/mobile) | Expo, native SVG map, encrypted local state, drafts, recording and photo capture |
+| [Shared packages](01_Source_Code/Frontend/packages) | Typed API client, retry and sync logic, languages, geography and winter illustration |
+| [API](01_Source_Code/Backend/services/api/app) | Authentication, policy, intake, regional updates, evidence, callbacks, audit and event replay |
+| [Workers](01_Source_Code/Backend/services/worker) | Outbox dispatch, service deadlines, expiry scans and indexing |
+| [ML](01_Source_Code/Backend/ml) | Classifier training, evaluation and service-level diagnostics |
+| [Infrastructure](01_Source_Code/Other_Files/infra) | Dashboard and metrics configuration |
 
-[Architecture](Additional/architecture.md) · [Design decisions](Additional/decisions.md) · [Implementation log](Additional/implementation-progress.md) · [Demo guide](Additional/demo.md)
+[Architecture](02_Documentation/Additional/architecture.md) · [Design decisions](02_Documentation/Additional/decisions.md) · [Implementation log](02_Documentation/Additional/implementation-progress.md) · [Demo guide](02_Documentation/Additional/demo.md)
 
 ### Full challenge pack
 
@@ -423,17 +423,17 @@ npx expo export --platform android --platform ios --max-workers 2
 
 The latest local run passed **161 Python tests**, **18 Node unit tests** and both TypeScript checks. A clean source checkout without the challenge data skips the private pack validation. The Electron map, case-thread and multilingual-chat (`chat-i18n-e2e.mjs`) walkthroughs passed on isolated synthetic data. They create votes, modify example estimates and exercise case actions, so run them only on disposable test stacks. The thread and chat scripts target the full Compose database.
 
-The [verification report](Additional/test-results.md) also covers a live advisory change and a new service code absent from the lexicon.
+The [verification report](02_Documentation/Additional/test-results.md) also covers a live advisory change and a new service code absent from the lexicon.
 
 The Linux AppImage and Debian packages are unsigned previews. The Android APK uses a development signing key. A device build needs an accessible, trusted HTTPS `EXPO_PUBLIC_API_URL` and a native build with SQLCipher. A JavaScript export does not establish device compatibility. Physical mobile testing, native iOS builds, production signing, privacy review and operational readiness remain open.
 
-[Verification results](Additional/test-results.md) · [Platform runbook](Additional/packaging.md) · [Local artifact checksums](Additional/checksums.sha256)
+[Verification results](02_Documentation/Additional/test-results.md) · [Platform runbook](02_Documentation/Additional/packaging.md) · [Local artifact checksums](02_Documentation/Additional/checksums.sha256)
 
 ## Project tags
 
 `civic-tech` · `nanded` · `grievance-redressal` · `hackfusion` · `marathi` · `hindi` · `multilingual-nlp` · `offline-maps` · `satellite-imagery` · `fastapi` · `langgraph` · `langfuse` · `observability` · `traceability` · `postgresql` · `pgvector` · `react-native` · `expo` · `electron` · `privacy`
 
-For an existing installation, run `uv run alembic upgrade head` before starting the API and worker. Revision `7a3f1c9d2b64` adds case locations, article records, advisory notes and upload analysis. Draft coordinates stay in the versioned draft JSON. The public grid requires three distinct citizens in the same cell and service. The client and server use the same simplified boundaries documented in [map credits](Additional/map.md).
+For an existing installation, run `uv run alembic upgrade head` before starting the API and worker. Revision `7a3f1c9d2b64` adds case locations, article records, advisory notes and upload analysis. Draft coordinates stay in the versioned draft JSON. The public grid requires three distinct citizens in the same cell and service. The client and server use the same simplified boundaries documented in [map credits](02_Documentation/Additional/map.md).
 
 Use `MODE=development` for synthetic articles. For real sources, enable `NEWS_FEED_ENABLED=1` and configure `NEWS_ALLOWLIST_DOMAINS` with approved domains before running `uv run python -m services.api.app.news --ingest https://approved.example/article --zone Nanded --lang en`. Replace the example URL with an approved source. News citations remain separate from officer verification.
 
@@ -441,9 +441,9 @@ Use `MODE=development` for synthetic articles. For real sources, enable `NEWS_FE
 
 Run `uv run alembic upgrade head` on the deployment database before starting the updated API. Revision `ab289ce42a71` adds nullable completion location fields. Existing proof remains readable.
 
-Select a queue pin or case row to open the action drawer. On mobile, tap the preview to expand it. Attach a JPEG or PNG up to 5 MB. Use **Use current location** or tap the map to add an optional location. Confirm the position, review any distance warning, then request citizen confirmation. The default warning threshold is `COMPLETION_MAX_DISTANCE_M=250`. The [security notes](Additional/security.md#completion-proof-and-device-location) explain who can read the metadata.
+Select a queue pin or case row to open the action drawer. On mobile, tap the preview to expand it. Attach a JPEG or PNG up to 5 MB. Use **Use current location** or tap the map to add an optional location. Confirm the position, review any distance warning, then request citizen confirmation. The default warning threshold is `COMPLETION_MAX_DISTANCE_M=250`. The [security notes](02_Documentation/Additional/security.md#completion-proof-and-device-location) explain who can read the metadata.
 
-Offline streets require no key. Optional imagery uses `MAP_TILE_URL`, `MAP_TILE_ATTRIBUTION` and `MAP_TILE_MAX_ZOOM` (default 18). Leave the URL blank for offline builds. See [map configuration and verification](Additional/map.md#officer-workspace-and-imagery).
+Offline streets require no key. Optional imagery uses `MAP_TILE_URL`, `MAP_TILE_ATTRIBUTION` and `MAP_TILE_MAX_ZOOM` (default 18). Leave the URL blank for offline builds. See [map configuration and verification](02_Documentation/Additional/map.md#officer-workspace-and-imagery).
 
 In a report draft, select **View all** for local articles and verified advisories. Citizens can confirm whether an issue persists. Staff can read the counts. The authenticated news endpoint accepts `lang`, `category`, `source_kind` (`advisory` or `local_news`), `offset` and `limit`.
 
@@ -461,4 +461,4 @@ The mock replaces both n8n webhook routes while this overlay is active. Existing
 
 ## HackFusion live policy lab
 
-See the [nine walkthroughs, API changes, migration notes and verification commands](Additional/hackfusion.md). Run `npm run build -w desktop` followed by `uv run python -m scripts.policy_lab` for an isolated local rehearsal. This leaves the main database unchanged.
+See the [nine walkthroughs, API changes, migration notes and verification commands](02_Documentation/Additional/hackfusion.md). Run `npm run build -w desktop` followed by `uv run python -m scripts.policy_lab` for an isolated local rehearsal. This leaves the main database unchanged.
