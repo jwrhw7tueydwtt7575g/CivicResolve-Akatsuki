@@ -1,0 +1,48 @@
+import os
+import secrets
+import tempfile
+
+tmp = tempfile.TemporaryDirectory()
+os.environ.update(
+    DATABASE_URL=f"sqlite+aiosqlite:///{tmp.name}/test.db",
+    JWT_KEY=secrets.token_urlsafe(),
+    VAULT_KEY=secrets.token_urlsafe(),
+    MODE="development",
+    MFA_ENABLED="0",
+    MFA_DEMO_CODE="",
+    DEMO_PASSWORD="test",
+    OPENBLAS_NUM_THREADS="1",
+    # Hermetic: optional providers stay off so tests never call external APIs.
+    DEPT_WEBHOOK_URL="",
+    NOTIFY_WEBHOOK_URL="",
+    TWILIO_ACCOUNT_SID="",
+    TWILIO_AUTH_TOKEN="",
+    TWILIO_TWIML_URL="",
+    TWILIO_VALIDATE_SIGNATURE="1",
+    SMS_ALERTS_ENABLED="0",
+    CITIZEN_ALERT_PHONE="",
+    OFFICER_ALERT_PHONE="",
+    ALERT_FALLBACK_EMAIL="",
+    SMTP_USER="",
+    SMTP_HOST="",
+    SARVAM_API_KEY="",
+    OCR_SPACE_KEY="",
+    CMD_API_KEY="",
+    ORCH_LLM_URL="",
+    LANGFUSE_HOST="",
+    LANGFUSE_PUBLIC_KEY="",
+    LANGFUSE_SECRET_KEY="",
+    LOCAL_LLM="",
+    MODEL_VERSION="",
+    URGENCY_MODEL_PATH="",
+    WHISPER_PATH="",
+    E5_PATH="",
+    E5_VERSION="",
+    VISION_PROVIDER="off",
+    GEMINI_API_KEY="",
+    GEMINI_MODEL="gemini-3.5-flash-lite",
+    GEMINI_TIMEOUT_SECONDS="20",
+    GEMINI_PHOTO_LIMIT="1000",
+    NEWS_FEED_ENABLED="0",
+    NEWS_ALLOWLIST_DOMAINS="",
+)

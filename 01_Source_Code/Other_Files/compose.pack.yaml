@@ -1,0 +1,42 @@
+x-ml-env: &ml-env
+  POLICY_LAB: ${POLICY_LAB:-1}
+  MODEL_VERSION: ${MODEL_VERSION}
+  E5_PATH: ${E5_PATH:-/app/Backend/models/multilingual-e5-base}
+  E5_VERSION: ${E5_VERSION:-}
+  E5_MIN_SCORE: ${E5_MIN_SCORE:-0.78}
+  WHISPER_PATH: ${WHISPER_PATH:-/app/Backend/models/faster-whisper-small}
+  VOICE_PROVIDER: ${VOICE_PROVIDER:-auto}
+  LANGFUSE_HOST: ${LANGFUSE_DOCKER_HOST:-http://langfuse:3000}
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: Other_Files/Dockerfile
+      args:
+        INSTALL_ML: "1"
+    volumes:
+      - ./Datasets:/pack:ro
+      - ./Datasets:/app/Backend/Datasets:ro
+      - ./HackFusion_Policy_Updates:/app/Backend/HackFusion_Policy_Updates:ro
+      - ./artifacts:/app/Backend/artifacts:ro
+      - ./models:/app/Backend/models:ro
+    environment: *ml-env
+    command: sh -ec 'alembic upgrade head && python -m services.api.app.importer /pack --seed --preserve-policy && exec uvicorn services.api.app.main:app --host 0.0.0.0 --no-access-log'
+  worker:
+    build:
+      context: ..
+      dockerfile: Other_Files/Dockerfile
+      args:
+        INSTALL_ML: "1"
+    volumes:
+      - ./artifacts:/app/Backend/artifacts:ro
+      - ./models:/app/Backend/models:ro
+    environment: *ml-env
+  scheduler:
+    build:
+      context: ..
+      dockerfile: Other_Files/Dockerfile
+      args:
+        INSTALL_ML: "1"

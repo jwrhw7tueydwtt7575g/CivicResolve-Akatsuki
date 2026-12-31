@@ -1,0 +1,27 @@
+# Optional local receiver. Overlay only on development stacks with synthetic data.
+x-hooks: &hooks
+  DEPT_WEBHOOK_URL: http://judge-hooks:5679/department
+  NOTIFY_WEBHOOK_URL: http://judge-hooks:5679/notifications
+  WEBHOOK_SECRET: ${JUDGE_DEPT_SECRET:?Run scripts/judges.sh first}
+  NOTIFY_WEBHOOK_SECRET: ${JUDGE_NOTIFY_SECRET:?Run scripts/judges.sh first}
+services:
+  api:
+    environment: *hooks
+  worker:
+    environment: *hooks
+  judge-hooks:
+    image: civic-local
+    command: uvicorn services.judge_hooks:app --host 0.0.0.0 --port 5679 --no-access-log
+    environment:
+      WEBHOOK_SECRET: ${JUDGE_DEPT_SECRET}
+      NOTIFY_WEBHOOK_SECRET: ${JUDGE_NOTIFY_SECRET}
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    volumes:
+      - ./.cache/judges:/demo:ro
+    ports: ["127.0.0.1:5679:5679"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:5679/health')"]
+      interval: 3s
+      retries: 12

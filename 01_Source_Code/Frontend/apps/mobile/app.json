@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "CivicResolve",
+    "slug": "civicresolve",
+    "icon": "./icon.png",
+    "scheme": "civicresolve",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      "expo-secure-store",
+      "expo-audio",
+      "expo-image-picker",
+      "expo-location"
+    ],
+    "android": {
+      "package": "in.civicresolve.chat",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "in.civicresolve.chat"
+    }
+  }
+}

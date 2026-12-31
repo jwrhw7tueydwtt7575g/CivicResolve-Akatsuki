@@ -1,0 +1,70 @@
+{
+  "name": "CivicResolve · Alert fallback",
+  "nodes": [
+    {
+      "id": "e35e1e67-a4cd-46bd-a9b7-56410a9f44c8",
+      "name": "Receive masked alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "6de166ab-5073-4c6a-afaf-d616896eb321",
+      "position": [0, 0],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "civic-notify",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "d20a10d9-7b7c-4932-9988-f6fc390999d7",
+      "name": "Verify signature and deliver email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [310, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://notification-bridge:8011/notify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Civic-Signature",
+              "value": "={{ $json.headers['x-civic-signature'] || '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": { "timeout": 30000 }
+      }
+    },
+    {
+      "id": "91392ca1-f858-4656-b697-290309a89aff",
+      "name": "Return delivery status",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [640, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { delivered: $json.code === 200 && !$json.probe, probe: $json.probe === true } }}",
+        "options": { "responseCode": "={{ $json.code || 502 }}" }
+      }
+    }
+  ],
+  "connections": {
+    "Receive masked alert": {
+      "main": [[{"node":"Verify signature and deliver email","type":"main","index":0}]]
+    },
+    "Verify signature and deliver email": {
+      "main": [[{"node":"Return delivery status","type":"main","index":0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

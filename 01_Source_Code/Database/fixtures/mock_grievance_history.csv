@@ -1,0 +1,5 @@
+id,category,zone,opened,description
+S1,water,Central,2025-02-01T00:00:00Z,Water supply interruption
+S2,water,Central,2025-02-02T00:00:00Z,पाणी नाही
+S3,water,North,2025-02-03T00:00:00Z,पानी नहीं आ रहा
+S4,receipt,Central,2025-02-04T00:00:00Z,Get digital receipt

@@ -1,0 +1,171 @@
+name: civicresolve
+x-service: &app
+  build: {context: .., dockerfile: Other_Files/Dockerfile}
+  image: civic-local
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+asyncpg://civic:${POSTGRES_PASSWORD:?}@db/civic
+    REDIS_URL: redis://redis:6379/0
+    N8N_API_KEY: ""
+    N8N_LICENSE_ACTIVATION_KEY: ""
+    GEMINI_API_KEY: ""
+    VISION_PROVIDER: "off"
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -U, civic]
+      interval: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+  api:
+    <<: *app
+    environment:
+      DATABASE_URL: postgresql+asyncpg://civic:${POSTGRES_PASSWORD:?}@db/civic
+      REDIS_URL: redis://redis:6379/0
+      COMPLETION_MAX_DISTANCE_M: ${COMPLETION_MAX_DISTANCE_M:-250}
+      MAP_TILE_URL: ${MAP_TILE_URL:-}
+      MAP_TILE_ATTRIBUTION: ${MAP_TILE_ATTRIBUTION:-}
+      MAP_TILE_MAX_ZOOM: ${MAP_TILE_MAX_ZOOM:-18}
+      N8N_API_KEY: ""
+      N8N_LICENSE_ACTIVATION_KEY: ""
+      VISION_PROVIDER: ${VISION_PROVIDER:-off}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_PHOTO_LIMIT: ${GEMINI_PHOTO_LIMIT:-2}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-20}
+      AI_IMAGE_BLOCK: ${AI_IMAGE_BLOCK:-0}
+      AI_IMAGE_MODEL_PATH: ${AI_IMAGE_MODEL_PATH:-}
+      NEWS_FEED_ENABLED: ${NEWS_FEED_ENABLED:-0}
+      NEWS_ALLOWLIST_DOMAINS: ${NEWS_ALLOWLIST_DOMAINS:-}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    command: sh -ec 'alembic upgrade head && if [ "$$MODE" = development ]; then python -m services.api.app.importer ../Database/fixtures --seed; fi && exec uvicorn services.api.app.main:app --host 0.0.0.0 --no-access-log'
+    ports: ["127.0.0.1:${API_PORT:-8741}:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:8000/health/ready')"]
+      interval: 10s
+  worker:
+    <<: *app
+    depends_on:
+      api: {condition: service_healthy}
+    command: celery -A services.worker.tasks worker -c 2 -Q dispatch,maintenance,sla,indexing,celery
+    healthcheck:
+      test: [CMD-SHELL, "celery -A services.worker.tasks inspect ping -d celery@$$HOSTNAME"]
+      interval: 12s
+  scheduler:
+    <<: *app
+    depends_on:
+      api: {condition: service_healthy}
+    command: celery -A services.worker.tasks beat -s /tmp/schedule
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.5.0
+    volumes: [../Other_Files/infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["127.0.0.1:9098:9090"]
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:12.2.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes: [../Other_Files/infra/datasource.yml:/etc/grafana/provisioning/datasources/civic.yml:ro]
+    ports: ["127.0.0.1:3080:3000"]
+  langfuse-db:
+    profiles: [langfuse]
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:-}
+      POSTGRES_DB: langfuse
+    volumes: [langfusedata:/var/lib/postgresql/data]
+    deploy:
+      resources:
+        limits: {memory: 512M}
+    healthcheck:
+      test: [CMD, pg_isready, -U, langfuse, -d, langfuse]
+      interval: 3s
+      retries: 15
+  langfuse:
+    profiles: [langfuse]
+    image: ghcr.io/langfuse/langfuse:2
+    depends_on:
+      langfuse-db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:-}@langfuse-db:5432/langfuse
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-}
+      SALT: ${LANGFUSE_SALT:-}
+      NEXTAUTH_URL: http://127.0.0.1:3090
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_INIT_ORG_ID: civicresolve
+      LANGFUSE_INIT_ORG_NAME: CivicResolve
+      LANGFUSE_INIT_PROJECT_ID: nanded-demo
+      LANGFUSE_INIT_PROJECT_NAME: CivicResolve Nanded
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY-${LANGFUSE_PUBLIC_KEY:-}}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY-${LANGFUSE_SECRET_KEY:-}}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_ADMIN_EMAIL:-admin@example.invalid}
+      LANGFUSE_INIT_USER_NAME: Demo Admin
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_ADMIN_PASSWORD:-}
+    deploy:
+      resources:
+        limits: {memory: 1G}
+    ports: ["127.0.0.1:3090:3000"]
+  notification-bridge:
+    profiles: [n8n]
+    image: civic-local
+    command: uvicorn services.notification_bridge:app --host 0.0.0.0 --port 8011 --no-access-log
+    restart: unless-stopped
+    volumes:
+      - ./services/notification_bridge.py:/app/Backend/services/notification_bridge.py:ro
+    environment:
+      PYTHON_DOTENV_DISABLED: "1"
+      DATABASE_URL: postgresql+asyncpg://civic:${POSTGRES_PASSWORD:?}@db/civic
+      REDIS_URL: redis://redis:6379/0
+      NOTIFY_WEBHOOK_URL: http://n8n:5678/webhook/civic-notify
+      NOTIFY_WEBHOOK_SECRET: ${NOTIFY_WEBHOOK_SECRET:-${JWT_KEY}}
+      VAULT_KEY: ${VAULT_KEY:-}
+      VITE_PUBLIC_SITE_URL: ${VITE_PUBLIC_SITE_URL:-http://127.0.0.1:4173}
+      ALERT_FALLBACK_EMAIL: ${ALERT_FALLBACK_EMAIL:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-${SMTP_PASSWORD:-}}
+      SMTP_FROM: ${SMTP_FROM:-${EMAIL_FROM:-}}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_TLS: ${SMTP_TLS:-1}
+      SMTP_SSL: ${SMTP_SSL:-0}
+    depends_on:
+      api:
+        condition: service_healthy
+  n8n:
+    profiles: [n8n]
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    depends_on:
+      notification-bridge:
+        condition: service_started
+    environment:
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: ${N8N_PROTOCOL:-http}
+      WEBHOOK_URL: ${N8N_WEBHOOK_URL:-http://localhost:5678}
+      N8N_BASIC_AUTH_ACTIVE: "true"
+      N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER:-admin}
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD:-}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-}
+      GENERIC_TIMEZONE: ${TZ:-Asia/Kolkata}
+    ports: ["127.0.0.1:5678:5678"]
+    volumes:
+      - n8ndata:/home/node/.n8n
+volumes:
+  pgdata:
+  langfusedata:
+  n8ndata:

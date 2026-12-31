@@ -1,0 +1,107 @@
+{
+  "C001": {
+    "department": "D001",
+    "label": "Road repairs",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C002": {
+    "department": "D001",
+    "label": "Footpaths",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C003": {
+    "department": "D002",
+    "label": "Pipeline leaks",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C004": {
+    "department": "D002",
+    "label": "Water supply",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C005": {
+    "department": "D002",
+    "label": "Water quality",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C006": {
+    "department": "D003",
+    "label": "Waste collection",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C007": {
+    "department": "D003",
+    "label": "Illegal dumping",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C008": {
+    "department": "D003",
+    "label": "Drainage",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C009": {
+    "department": "D005",
+    "label": "Streetlights",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C021": {
+    "department": "D012",
+    "label": "Bus stops",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  },
+  "C017": {
+    "department": "D017",
+    "label": "Personal safety",
+    "sensitive": true,
+    "hidden": true,
+    "hours": 24
+  },
+  "C018": {
+    "department": "D017",
+    "label": "Child protection",
+    "sensitive": true,
+    "hidden": true,
+    "hours": 24
+  },
+  "C026": {
+    "department": "D017",
+    "label": "Threats",
+    "sensitive": true,
+    "hidden": true,
+    "hours": 24
+  },
+  "C030": {
+    "department": "D017",
+    "label": "Confidential care",
+    "sensitive": true,
+    "hidden": true,
+    "hours": 24
+  },
+  "C029": {
+    "department": "D020",
+    "label": "Unresolved reports",
+    "sensitive": false,
+    "hidden": false,
+    "hours": 24
+  }
+}

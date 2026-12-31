@@ -1,0 +1,41 @@
+{
+  "private": true,
+  "name": "civicresolve",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "uv run --directory ../Backend pytest -q && node --test scripts/*.test.mjs && npm run typecheck",
+    "desktop": "npm start -w desktop",
+    "mobile": "npm start -w mobile",
+    "lint": "uv run --directory ../Backend ruff format --check && uv run --directory ../Backend ruff check && prettier --check apps/desktop/src apps/mobile/app 'apps/mobile/*.{ts,tsx}' 'apps/site/*.mjs' packages 'scripts/*.test.mjs'",
+    "format": "uv run --directory ../Backend ruff format && prettier --write apps/desktop/src apps/mobile/app 'apps/mobile/*.{ts,tsx}' 'apps/site/*.mjs' packages 'scripts/*.test.mjs'",
+    "site": "npm run build -w desktop && node apps/site/server.mjs",
+    "site:inbox": "node apps/site/server.mjs --inbox"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "~19.2.2",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.7.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "semver@7": "7.8.6",
+    "tar@7": "8.2.1",
+    "query-string": "10.0.1",
+    "glob@13": "14.0.9",
+    "minimatch@9": "11.0.27",
+    "minimatch@10": "11.0.27",
+    "zod": "4.6.7",
+    "react-native-svg": {
+      "css-select": "7.0.0"
+    }
+  },
+  "dependencies": {
+    "qrcode-generator": "1.4.4"
+  }
+}

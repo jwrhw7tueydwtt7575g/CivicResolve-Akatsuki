@@ -1,0 +1,12 @@
+{
+  "name": "@civic/design",
+  "private": true,
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./mapTiles": "./mapTiles.ts",
+    "./useMap": "./useMap.ts",
+    "./streetMap": "./streetMap.ts",
+    "./helpline": "./helpline.ts"
+  }
+}

@@ -1,0 +1,21 @@
+services:
+  api:
+    environment:
+      TELEGRAM_USERNAME: ${TELEGRAM_USERNAME:-civic_resolve_nanded_bot}
+  telegram:
+    image: civic-local
+    env_file: [.env, .cache/telegram.env]
+    environment:
+      N8N_API_KEY: ""
+      N8N_LICENSE_ACTIVATION_KEY: ""
+      GEMINI_API_KEY: ""
+      VISION_PROVIDER: "off"
+      SARVAM_API_KEY: ""
+      CMD_API_KEY: ""
+      ORCH_LLM_URL: ""
+      DATABASE_URL: postgresql+asyncpg://civic:${POSTGRES_PASSWORD:?}@db/civic
+      TELEGRAM_USERNAME: ${TELEGRAM_USERNAME:-civic_resolve_nanded_bot}
+    depends_on:
+      api: {condition: service_healthy}
+    command: python -m services.worker.telegram
+    restart: unless-stopped

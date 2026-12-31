@@ -1,0 +1,233 @@
+[
+  {
+    "zone": "Nanded",
+    "category": "C004",
+    "lang": "en",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-water-drive",
+    "title": "Synthetic demo: Nanded water supply maintenance window",
+    "summary": "Synthetic demo bulletin. A fictional maintenance window is listed for the Nanded water network in this demonstration data; verify all details with the officer-verified advisory.",
+    "days_ago": 2,
+    "expires_days": 14
+  },
+  {
+    "zone": "Nanded",
+    "category": "C004",
+    "lang": "mr",
+    "source_name": "नांदेड संकल्पित नागरी बुलेटिन",
+    "source_url": "https://demo.civicresolve.example/news/nanded-water-drive-mr",
+    "title": "संकल्पित नमुना: नांदेड पाणीपुरवठा देखभाल वेळ",
+    "summary": "संकल्पित नमुना बातमी. या प्रात्यक्षिक माहितीत नांदेड पाणी यंत्रणेसाठी काल्पनिक देखभाल वेळ दिला आहे; अधिकृत अद्यतनासाठी अधिकाऱ्याने पडताळलेला सल्ला पाहा.",
+    "days_ago": 2,
+    "expires_days": 14
+  },
+  {
+    "zone": "Bhokar",
+    "category": "C001",
+    "lang": "en",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/bhokar-road-repair",
+    "title": "Synthetic demo: Bhokar road repair scheduling note",
+    "summary": "Synthetic demo bulletin. A fictional repair schedule is shown for Bhokar roads in this demonstration data; confirm the current stage on the verified update.",
+    "days_ago": 3,
+    "expires_days": 14
+  },
+  {
+    "zone": "Loha",
+    "category": "C009",
+    "lang": "hi",
+    "source_name": "नांदेड सिंथेटिक नागरिक बुलेटिन",
+    "source_url": "https://demo.civicresolve.example/news/loha-streetlight",
+    "title": "सिंथेटिक डेमो: लोहा स्ट्रीट लाइट जाँच सूचना",
+    "summary": "सिंथेटिक डेमो बुलेटिन। इस प्रदर्शन डेटा में लोहा की स्ट्रीट लाइट जाँच के लिए काल्पनिक सूचना दी गई है; वर्तमान स्थिति सत्यापित अपडेट में देखें।",
+    "days_ago": 1,
+    "expires_days": 10
+  },
+  {
+    "zone": "Degloor",
+    "category": "C006",
+    "lang": "mr",
+    "source_name": "नांदेड संकल्पित नागरी बुलेटिन",
+    "source_url": "https://demo.civicresolve.example/news/degloor-waste",
+    "title": "संकल्पित नमुना: देगळूर कचरा संकलन वेळापत्रक",
+    "summary": "संकल्पित नमुना बातमी. देगळूरमधील कचरा संकलनासाठी काल्पनिक वेळापत्रक या प्रात्यक्षिक माहितीत आहे; अधिकृत माहितीसाठी पडताळलेला सल्ला पाहा.",
+    "days_ago": 4,
+    "expires_days": 12
+  },
+  {
+    "zone": null,
+    "category": null,
+    "lang": "en",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/district-guidance",
+    "title": "Synthetic demo: district-wide civic reporting guidance",
+    "summary": "Synthetic demo bulletin. This fictional district-wide article explains how to view officer-verified updates; it is not an official announcement.",
+    "days_ago": 5,
+    "expires_days": 20
+  },
+  {
+    "zone": "Nanded",
+    "category": "C001",
+    "lang": "en",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-c001-en",
+    "title": "Synthetic demo: Market road diversion",
+    "summary": "Synthetic demo. Traffic would use the east lane while road patches cure.",
+    "days_ago": 0,
+    "expires_days": 14
+  },
+  {
+    "zone": "Nanded",
+    "category": "C003",
+    "lang": "en",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-c003-en",
+    "title": "Synthetic demo: Pipeline repair",
+    "summary": "Synthetic demo. Crews would isolate a leaking joint before restoring water pressure.",
+    "days_ago": 1,
+    "expires_days": 14
+  },
+  {
+    "zone": "Nanded",
+    "category": "C008",
+    "lang": "en",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-c008-en",
+    "title": "Synthetic demo: Drainage clearing",
+    "summary": "Synthetic demo. Teams would clear silt from roadside drains before rain.",
+    "days_ago": 2,
+    "expires_days": 14
+  },
+  {
+    "zone": "Nanded",
+    "category": "C009",
+    "lang": "hi",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-c009-hi",
+    "title": "सिंथेटिक डेमो: नांदेड में पथ प्रकाश",
+    "summary": "सिंथेटिक डेमो. बाजार के पास पुरानी बत्तियाँ बदलने का प्रस्ताव है।",
+    "days_ago": 3,
+    "expires_days": 14
+  },
+  {
+    "zone": "Nanded",
+    "category": "C006",
+    "lang": "mr",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-c006-mr",
+    "title": "संकल्पित नमुना: नांदेड कचरा संकलन",
+    "summary": "संकल्पित नमुना. सकाळच्या फेरीत ओला आणि सुका कचरा वेगळा घेतला जाईल.",
+    "days_ago": 4,
+    "expires_days": 14
+  },
+  {
+    "zone": "Bhokar",
+    "category": "C008",
+    "lang": "mr",
+    "source_name": "Bhokar Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/bhokar-c008-mr",
+    "title": "संकल्पित नमुना: भोकर नाले सफाई",
+    "summary": "संकल्पित नमुना. पावसाआधी मुख्य नाल्यांतील गाळ काढण्याचे नियोजन आहे.",
+    "days_ago": 5,
+    "expires_days": 14
+  },
+  {
+    "zone": "Kinwat",
+    "category": "C004",
+    "lang": "en",
+    "source_name": "Kinwat Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/kinwat-c004-en",
+    "title": "Synthetic demo: Kinwat supply check",
+    "summary": "Synthetic demo. A trial valve check would affect morning water pressure.",
+    "days_ago": 0,
+    "expires_days": 14
+  },
+  {
+    "zone": "Hadgaon",
+    "category": "C009",
+    "lang": "en",
+    "source_name": "Hadgaon Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/hadgaon-c009-en",
+    "title": "Synthetic demo: Hadgaon lighting review",
+    "summary": "Synthetic demo. A night survey would identify failed street lamps.",
+    "days_ago": 1,
+    "expires_days": 14
+  },
+  {
+    "zone": "Mukhed",
+    "category": "C003",
+    "lang": "mr",
+    "source_name": "Mukhed Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/mukhed-c003-mr",
+    "title": "संकल्पित नमुना: मुखेड जलवाहिनी तपासणी",
+    "summary": "संकल्पित नमुना. गळती शोधण्यासाठी जलवाहिनीची चाचणी प्रस्तावित आहे.",
+    "days_ago": 2,
+    "expires_days": 14
+  },
+  {
+    "zone": "Mudkhed",
+    "category": "C006",
+    "lang": "hi",
+    "source_name": "Mudkhed Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/mudkhed-c006-hi",
+    "title": "सिंथेटिक डेमो: मुदखेड सफाई अभियान",
+    "summary": "सिंथेटिक डेमो. सार्वजनिक कूड़ेदानों की सफाई के लिए अतिरिक्त गाड़ी प्रस्तावित है।",
+    "days_ago": 3,
+    "expires_days": 14
+  },
+  {
+    "zone": "Ardhapur",
+    "category": "C001",
+    "lang": "en",
+    "source_name": "Ardhapur Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/ardhapur-c001-en",
+    "title": "Synthetic demo: Ardhapur road checks",
+    "summary": "Synthetic demo. The works team would inspect damaged junctions after rain.",
+    "days_ago": 4,
+    "expires_days": 14
+  },
+  {
+    "zone": "Umri",
+    "category": "C008",
+    "lang": "mr",
+    "source_name": "Umri Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/umri-c008-mr",
+    "title": "संकल्पित नमुना: उमरी पाणी निचरा",
+    "summary": "संकल्पित नमुना. पाणी साचणाऱ्या ठिकाणी नाले तपासले जातील.",
+    "days_ago": 5,
+    "expires_days": 14
+  },
+  {
+    "zone": "Mahur",
+    "category": "C006",
+    "lang": "en",
+    "source_name": "Mahur Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/mahur-c006-en",
+    "title": "Synthetic demo: Mahur collection route",
+    "summary": "Synthetic demo. A trial waste route would cover the public square.",
+    "days_ago": 0,
+    "expires_days": 14
+  },
+  {
+    "zone": "Nanded",
+    "category": "C004",
+    "lang": "hi",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-c004-hi",
+    "title": "सिंथेटिक डेमो: नांदेड जल आपूर्ति",
+    "summary": "सिंथेटिक डेमो. जल टंकी के रखरखाव के दौरान आपूर्ति कुछ समय रुक सकती है।",
+    "days_ago": 1,
+    "expires_days": 14
+  },
+  {
+    "zone": "Nanded",
+    "category": "C001",
+    "lang": "mr",
+    "source_name": "Nanded Synthetic Civic Bulletin",
+    "source_url": "https://demo.civicresolve.example/news/nanded-c001-mr",
+    "title": "संकल्पित नमुना: नांदेड वाहतूक बदल",
+    "summary": "संकल्पित नमुना. रस्ता दुरुस्तीच्या वेळी बाजाराकडे पर्यायी मार्ग वापरण्याचे नियोजन आहे.",
+    "days_ago": 2,
+    "expires_days": 14
+  }
+]

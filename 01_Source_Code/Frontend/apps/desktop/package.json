@@ -1,0 +1,56 @@
+{
+  "name": "desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "build": "vite build --base=./",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^42",
+    "electron-builder": "^26",
+    "vite": "^7",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "motion": "^12",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4"
+  },
+  "description": "Private multilingual civic grievance chat · unsigned demo",
+  "author": "CivicResolve <demo@example.invalid>",
+  "homepage": "https://example.invalid",
+  "build": {
+    "appId": "in.civicresolve.chat",
+    "productName": "CivicResolve",
+    "directories": {
+      "output": "release"
+    },
+    "electronVersion": "42.11.18",
+    "files": [
+      "dist/**",
+      "build/icon.png",
+      "*.cjs",
+      "package.json"
+    ],
+    "artifactName": "CivicResolve-demo-${version}-${arch}.${ext}",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "executableName": "civicresolve"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "publish": null
+  }
+}

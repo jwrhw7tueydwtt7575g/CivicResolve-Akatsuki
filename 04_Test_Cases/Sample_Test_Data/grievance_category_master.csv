@@ -1,0 +1,9 @@
+category,department,zone,sensitive,hidden,eligible,sla_hours
+water,utilities,Central,false,false,false,24
+water,utilities,North,false,false,false,24
+receipt,utilities,Central,false,false,true,4
+receipt,utilities,North,false,false,true,4
+harassment,care,Central,true,false,false,2
+anonymous,care,North,false,true,false,6
+other,care,Central,false,false,false,48
+other,care,North,false,false,false,48

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CivicResolve · Dispatch monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#12303a;font:15px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:32px 4%}header,section{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding-bottom:24px;border-bottom:1px solid #bdcfcb}strong{font-size:21px}a{background:#006258;color:white;padding:10px 16px;border-radius:9px;text-decoration:none}small{color:#086357;font-weight:700;letter-spacing:.03em}h1{font-size:clamp(26px,4vw,38px);margin:24px 0 0;letter-spacing:-.035em}h2{font-size:20px;line-height:1.3;margin:12px 0 8px}p{color:#435865;margin:4px 0 16px}section{align-items:stretch}article,.box{background:white;border:1px solid #d6e2de;border-radius:14px}article{flex:1 1 245px;padding:20px}article p{margin:0}.box{margin-top:20px;padding:12px 20px 20px;overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:10px 12px;border-top:1px solid #dce7e5}th{font-size:13px;color:#435865;background:#f6f9f8}code{color:#095e55}tbody:empty:after{content:"Waiting for a signed request";display:block;padding:16px}#log{max-height:380px}footer{margin-top:24px;color:#435865}
+</style>
+<main>
+<header><strong>CivicResolve</strong><small>LOCAL MOCK RECEIVER &nbsp; / &nbsp; SYNTHETIC DATA</small><a href="/">Refresh receipts</a></header>
+<h1>Dispatch and case review</h1>
+<p>Last verified demo run · {{when}}</p>
+<section>{{steps}}</section>
+<div class="box" id="log"><h2>Signed webhook receipts</h2><p>Newest first · Only requests with a valid signature appear here. The mock receiver sends no emails or texts.</p>
+<table><thead><tr><th>UTC</th><th>Destination</th><th>Event</th><th>Case status</th><th>Department</th><th>Ref suffix</th></tr></thead><tbody>{{events}}</tbody></table></div>
+<div class="box"><h2>Marathi helpline · Decision passport</h2><p>The API checked the audit chain before returning these entries. Checksums are shortened for display.</p>
+<table><thead><tr><th>UTC</th><th>Actor</th><th>Decision</th><th>Checksum</th></tr></thead><tbody>{{audit}}</tbody></table></div>
+<footer>Local rehearsal · No citizen contacts, transcripts or protected case identifiers are displayed.</footer>
+</main></html>

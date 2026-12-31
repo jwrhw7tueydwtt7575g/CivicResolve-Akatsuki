@@ -1,0 +1,137 @@
+[
+  {
+    "timestamp": "2026-12-26T07:23:41.239224+00:00",
+    "stage": "confirmation",
+    "status": "SUBMITTED",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.527764+00:00",
+    "stage": "node.started",
+    "node": "duplicate",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.532835+00:00",
+    "stage": "node.started",
+    "node": "impact",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.535971+00:00",
+    "stage": "node.started",
+    "node": "jurisdiction",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.53962+00:00",
+    "stage": "node.completed",
+    "node": "duplicate",
+    "evidence": [],
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.542672+00:00",
+    "stage": "node.completed",
+    "node": "impact",
+    "evidence": [],
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.545545+00:00",
+    "stage": "node.completed",
+    "node": "jurisdiction",
+    "evidence": [],
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.548981+00:00",
+    "stage": "node.started",
+    "node": "retrieval",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.551459+00:00",
+    "stage": "node.started",
+    "node": "sla",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.555339+00:00",
+    "stage": "node.completed",
+    "node": "retrieval",
+    "evidence": [
+      "GRV-00279",
+      "GRV-00378"
+    ],
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.558133+00:00",
+    "stage": "node.completed",
+    "node": "sla",
+    "evidence": [],
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.568272+00:00",
+    "stage": "node.completed",
+    "node": "policy",
+    "decision": "MOCK_ONLY",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.576301+00:00",
+    "stage": "status",
+    "status": "TRIAGED",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.580484+00:00",
+    "stage": "status",
+    "status": "ASSIGNED",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:41.581741+00:00",
+    "stage": "receipt",
+    "operation": "work_order",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:43.532431+00:00",
+    "stage": "receipt",
+    "operation": "mock_ack",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:45.527068+00:00",
+    "stage": "receipt",
+    "operation": "demo_routing_entry",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:47.533279+00:00",
+    "stage": "receipt",
+    "operation": "verified_mock_completion",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:47.535136+00:00",
+    "stage": "status",
+    "status": "RESOLVED",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:59.049596+00:00",
+    "stage": "receipt",
+    "operation": "dispute",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  },
+  {
+    "timestamp": "2026-12-26T07:23:59.053165+00:00",
+    "stage": "status",
+    "status": "REOPENED",
+    "trace": "6b431ea5-7ed0-4833-bcec-3a30bb790afe"
+  }
+]
